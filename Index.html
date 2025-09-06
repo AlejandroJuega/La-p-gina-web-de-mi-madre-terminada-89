@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula Virtual</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://meet.jit.si/external_api.js"></script>
+</head>
+<body>
+  <!-- Barra de navegación -->
+  <nav class="navbar">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#clases">Clases</a></li>
+      <li><a href="#sobre-nosotros">Sobre nosotros</a></li>
+      <li><a href="#contacto">Contáctenos</a></li>
+    </ul>
+  </nav>
+
+  <!-- Aviso de Aula Virtual -->
+  <div id="aviso-aula" class="aviso-aula" style="display:none;">
+    📡 Aula Virtual en curso
+    <button onclick="abrirVideollamada()" class="btn-aviso">Entrar</button>
+  </div>
+
+  <!-- Aviso de modo profesor -->
+  <div id="aviso-profesor" class="aviso-profesor" style="display:none;">
+    🔑 Modo profesor activado
+  </div>
+
+  <!-- Sección Clases -->
+  <section id="clases">
+    <h2>Clases</h2>
+    <div class="clases-grid">
+      <div class="clase-card">
+        <h3>Primaria</h3>
+        <p>16:00 – 17:00 → 8€</p>
+        <button onclick="reservarClase('Primaria 16:00 – 17:00 (8€)')">Reservar clase</button>
+        <p>17:00 – 18:00 → 8€</p>
+        <button onclick="reservarClase('Primaria 17:00 – 18:00 (8€)')">Reservar clase</button>
+      </div>
+      <div class="clase-card">
+        <h3>ESO</h3>
+        <p>18:00 – 19:00 → 8€</p>
+        <button onclick="reservarClase('ESO 18:00 – 19:00 (8€)')">Reservar clase</button>
+        <p>19:00 – 20:00 → 8€</p>
+        <button onclick="reservarClase('ESO 19:00 – 20:00 (8€)')">Reservar clase</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulario de reserva (modal) -->
+  <div id="formulario-reserva" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="close" onclick="cerrarFormulario()">&times;</span>
+      <h2>Reservar clase</h2>
+      <!-- ⚠️ Cambia la URL action por la de Formspree cuando la tengas -->
+      <form action="https://formspree.io/f/tu-endpoint" method="POST">
+        <label>Nombre:</label>
+        <input type="text" name="nombre" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Clase seleccionada:</label>
+        <input type="text" name="clase" id="clase-seleccionada" readonly>
+
+        <label>Mensaje:</label>
+        <textarea name="mensaje"></textarea>
+
+        <button type="submit">Enviar reserva</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sección Sobre nosotros -->
+  <section id="sobre-nosotros">
+    <h2>Sobre nosotros</h2>
+    <p>
+      En nuestro centro creemos en la pedagogía personalizada, adaptando cada
+      clase al ritmo y necesidades de nuestros alumnos. Nuestra misión es que
+      cada estudiante aprenda de forma significativa, descubra su potencial y
+      disfrute del proceso educativo.
+    </p>
+  </section>
+
+  <!-- Sección Contacto -->
+  <section id="contacto">
+    <h2>Contáctenos</h2>
+    <p>📞 Teléfono: <a href="tel:606679511">606 679 511</a></p>
+    <button onclick="copiarTelefono()">📋 Copiar teléfono</button>
+  </section>
+
+  <!-- Videollamada -->
+  <div id="videollamada" class="videollamada" style="display:none;">
+    <div id="jitsi-container"></div>
+    <button class="btn-cerrar" onclick="cerrarVideollamada()">❌ Cerrar</button>
+  </div>
+
+  <!-- Botón secreto profesor -->
+  <div id="profesor-login" class="profesor-btn">
+    <button onclick="mostrarLogin()">🔑 Profesor</button>
+  </div>
+  <div id="profesor-boton" class="profesor-btn" style="display:none;">
+    <button onclick="abrirVideollamada()">📡 Iniciar Aula Virtual</button>
+  </div>
+
+  <script src="color.js"></script>
+</body>
+</html>
